@@ -1675,5 +1675,52 @@
   color: #94a3b8;
 }
 
+/* ============================================================
+   MOBILE & TABLET RESPONSIVENESS — CONSULTOR DA CONTA
+   ============================================================ */
+@media (max-width: 768px) {
+  .pa-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pa-account-strip {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pa-card {
+    padding: 14px;
+  }
+  .pa-card-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pa-card-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pa-combo-teams-grid {
+    grid-template-columns: 1fr;
+  }
+  .pa-domain-sets {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .pa-combo-members {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pa-talents-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .pa-talent-box {
+    padding: 5px 4px;
+    font-size: 11px;
+  }
+}
+
+
 
 

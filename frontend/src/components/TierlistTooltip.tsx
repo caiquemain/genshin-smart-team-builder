@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import {
   useFloating, autoUpdate, offset, flip, shift,
-  useHover, useInteractions, safePolygon,
+  useHover, useClick, useDismiss, useInteractions, safePolygon,
   FloatingPortal,
 } from '@floating-ui/react'
 import { iconUrl } from '../config'
@@ -100,8 +100,10 @@ export default function TierlistTooltip({ item, char, sites, children }: Props) 
     delay: { open: 100, close: 0 },
     handleClose: safePolygon(),
   })
+  const click = useClick(context, { ignoreMouse: true })
+  const dismiss = useDismiss(context)
 
-  const { getReferenceProps, getFloatingProps } = useInteractions([hover])
+  const { getReferenceProps, getFloatingProps } = useInteractions([hover, click, dismiss])
 
   const name = char?.name ?? item.character_slug
   const consensusStyle = tierStyle(item.consensus_tier)

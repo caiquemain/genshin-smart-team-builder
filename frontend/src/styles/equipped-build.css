@@ -1928,6 +1928,43 @@
   flex-wrap: wrap;
 }
 
+/* ============================================================
+   MOBILE & TABLET RESPONSIVENESS — MODAIS & ESTÚDIOS HD
+   ============================================================ */
+@media (max-width: 768px) {
+  .cam-overlay,
+  .bcs-overlay {
+    padding: 8px;
+  }
+  .cam-modal,
+  .bcs-modal,
+  .tcs-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 94dvh;
+    border-radius: 14px;
+  }
+  .cam-body {
+    padding: 12px;
+  }
+  .bcs-preview-wrap,
+  .tcs-preview-wrap {
+    padding: 10px;
+    min-height: 200px;
+  }
+  .bcs-preview-wrap img,
+  .bcs-preview-wrap canvas,
+  .tcs-preview-wrap img,
+  .tcs-preview-wrap canvas {
+    max-width: 100%;
+    height: auto !important;
+  }
+  .bcs-controls {
+    padding: 12px;
+  }
+}
+
+
 
 
 

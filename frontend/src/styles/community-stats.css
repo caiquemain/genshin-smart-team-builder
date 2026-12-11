@@ -1978,3 +1978,28 @@
   flex-shrink: 0;
 }
 
+/* ============================================================
+   MOBILE & TABLET RESPONSIVENESS — COMUNIDADE & DS LAB
+   ============================================================ */
+@media (max-width: 768px) {
+  .cs-page svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .cs-scatter-wrap,
+  .cs-table-wrap,
+  .cs-radar-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-cons-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+

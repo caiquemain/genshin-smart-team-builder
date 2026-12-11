@@ -456,3 +456,22 @@
   letter-spacing: 0.3px;
   vertical-align: middle;
 }
+
+/* ============================================================
+   MOBILE RESPONSIVENESS — TOOLTIPS
+   ============================================================ */
+@media (max-width: 640px) {
+  .item-tooltip,
+  .weapon-tooltip,
+  .artifact-tooltip,
+  .tierlist-tooltip,
+  .bestiary-tooltip {
+    max-width: calc(100vw - 24px) !important;
+    width: auto !important;
+  }
+  .item-tooltip-resin-runs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+}
+
