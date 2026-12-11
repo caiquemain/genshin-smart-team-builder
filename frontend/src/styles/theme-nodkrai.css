@@ -6,7 +6,7 @@
 
 body {
   background: #0b0e13 !important;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* O container do time vai ditar a cor */

@@ -621,9 +621,42 @@ html, body {
   color: #7dd3fc;
 }
 
-/* Breakpoint de navegação: troca para menu hambúrguer em <= 1180px
-   (12 links + backup + idioma precisam de ~1140px para não comprimir) */
-@media (max-width: 1180px) {
+/* Compactação progressiva da navbar desktop entre 1280px e 1520px */
+@media (max-width: 1520px) {
+  .nav {
+    padding: 12px 18px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 14.5px;
+  }
+  .nav-links {
+    gap: clamp(8px, 0.8vw, 14px);
+  }
+  .nav-links a {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1340px) {
+  .nav {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .nav-links {
+    gap: 8px;
+  }
+  .nav-links a {
+    font-size: 12.5px;
+  }
+}
+
+/* Breakpoint de navegação: troca para menu hambúrguer em <= 1279px
+   (12 links + backup + idioma precisam de ~1280px para não comprimir) */
+@media (max-width: 1279px) {
   .nav {
     padding: 10px 16px;
     gap: 10px;

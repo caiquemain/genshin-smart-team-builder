@@ -1,0 +1,199 @@
+/* mobile.css — Final mobile & tablet cascade overrides (imported last in styles.css) */
+
+/* Global dark styling for file inputs */
+.file-input {
+  max-width: 100%;
+  width: 100%;
+  color: #cbd5e1;
+  font-size: 13px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+
+.file-input::file-selector-button {
+  margin-right: 10px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  background: rgba(30, 41, 59, 0.92);
+  color: #e0f2fe;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.file-input::file-selector-button:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(125, 211, 252, 0.6);
+}
+
+/* Tablet & Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .premium-filters {
+    padding: 14px !important;
+    border-radius: 16px !important;
+    margin: 12px 0 18px;
+    gap: 12px;
+  }
+
+  .filter-pills {
+    gap: 6px;
+  }
+
+  .filter-pill {
+    padding: 6px 11px !important;
+    font-size: 12px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+    gap: 12px !important;
+    padding: 4px 0 40px !important;
+  }
+
+  .weapons-grid,
+  .artifacts-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .weapon-hero,
+  .artifact-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    margin: 14px 0 22px;
+  }
+
+  .weapon-hero-icon,
+  .artifact-hero-icon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .weapon-hero-info h1,
+  .artifact-hero-info h1 {
+    font-size: 26px;
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .roster-view-tabs,
+  .pa-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .roster-view-tabs::-webkit-scrollbar,
+  .pa-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .roster-view-tab,
+  .pa-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+}
+
+/* Prevent horizontal overflow on wide minmax(300px+) grids (<= 640px) */
+@media (max-width: 640px) {
+  .artifact-bonuses,
+  .pieces-grid,
+  .talent-breakdown,
+  .talent-cards-grid,
+  .const-cards-grid,
+  .passive-cards-grid,
+  .passives-v2-grid,
+  .consts-v2-grid,
+  .rb-grid,
+  .planner-chars,
+  .plan-chars-grid,
+  .today-domains-grid,
+  .pa-grid,
+  .pa-combo-teams-grid,
+  .reactions-grid,
+  .teams-grid,
+  .templates-grid,
+  .team-detail-members {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Phones (<= 520px) */
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 4px 0 36px !important;
+  }
+
+  .weapons-grid,
+  .artifacts-grid,
+  .bestiary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    border-radius: 16px !important;
+    padding: 10px 8px 12px;
+  }
+
+  .card-avatar {
+    max-width: 128px;
+    margin: 4px auto 8px !important;
+  }
+
+  .card-rarity {
+    font-size: 11px;
+  }
+
+  .card-name {
+    font-size: 14px;
+  }
+
+  .card-meta {
+    font-size: 11px;
+  }
+
+  .card-region {
+    font-size: 10px;
+  }
+
+  .weapon-card,
+  .artifact-card {
+    border-radius: 16px !important;
+    padding: 12px 8px 10px;
+  }
+
+  .weapon-card-icon,
+  .artifact-card-icon {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 8px;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .space-stars-far,
+  .space-stars-near,
+  .space-constellations,
+  .meteor,
+  .meteor::before {
+    animation: none !important;
+  }
+}
