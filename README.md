@@ -1,37 +1,59 @@
 # Genshin Smart Team Builder & Resource Calculator
 
-Plataforma web bilíngue (**PT-BR / EN**) para planejamento estratégico de times, guias multi-fonte, tierlist agregada (Consenso Geral + Abismo + Stygian Onslaught), **Consultor da Conta**, auditoria de artefatos, cálculo preditivo de recursos e **scanner nativo de inventário para Linux** em Genshin Impact.
+Plataforma web bilíngue (**PT-BR / EN**) para planejamento estratégico de times, guias multi-fonte, tierlist agregada (Consenso Geral + Abismo + Stygian Onslaught), **Censo Comunitário & Laboratório de Ciência de Dados (40.000 contas)**, **Consultor da Conta**, auditoria de artefatos, estúdio de cards HD, cálculo preditivo de recursos e **scanner nativo de inventário para Linux** em Genshin Impact.
 
-Projeto extensionista — UNINASSAU / Ciência de Dados.
+**Projeto Extensionista — UNINASSAU / Ciência de Dados.**
+> **Validação em produção (1ª semana de testes públicos):** a plataforma atingiu **3.200 acessos** logo na primeira semana de disponibilização para a comunidade.
 
 ---
 
 ## Principais Funcionalidades
 
-- **Catálogo & Guias Multi-Fonte (PT-BR / EN):** 129+ personagens, armas com tags de obtenção (Gacha, Evento, Craftável, Passe, Pesca, Mundo), artefatos, reações elementais, bestiário com taxas de drop e builds agregadas de 5 fontes (KQM, Game8, Genshin.gg, GameWith e Helper Sheet) com tradução cacheada.
-- **Meu Roster, Builds & Mochila de Artefatos (`/roster`):**
+- **Catálogo, Enciclopédia de Reações & Guias Multi-Fonte (PT-BR / EN):**
+  - **129 personagens**, **276 armas** com tags de obtenção (Gacha, Evento, Craftável, Passe, Pesca, Mundo), artefatos com ícones por peça, **317 monstros** no bestiário com taxas de drop, enciclopédia de reações elementais com emblemas SVG e classificador automático de arquétipos de time por reação.
+  - Builds agregadas de **5 fontes** (KQM, Game8, Genshin.gg, GameWith e Helper Sheet — 119+ personagens cobertos) com tradução cacheada e seção colapsável de times por personagem com busca e paginação.
+- **Comunidade & Laboratório de Ciência de Dados (`/community-stats`):**
+  - Censo baseado em snapshot local de **40.000 contas reais** (Paimon.plus, 126 personagens), exibindo distribuições de armas, sets de artefatos, constelações, talentos e medianas de atributos.
+  - **Radar SVG estilo Akasha** comparando os atributos reais da build do usuário contra a mediana da comunidade.
+  - **Laboratório interativo de Ciência de Dados** no navegador (e script CLI equivalente em Python): clusterização **K-Means**, redução dimensional **PCA 2D**, **Entropia de Shannon** (diversidade de builds), **Correlação de Spearman** e **Benchmark automático da conta**.
+- **Meu Roster, Builds, Mochila & Estúdio de Cards HD (`/roster`, `/teams/:id`):**
   - Importação via **UID (Enka.Network)**, **GOOD v2** (`Inventory_Kamera` / `genshin-kamera-linux`) com mesclagem inteligente de scans parciais, ou cadastro 100% manual (zero-JSON).
-  - Aba **Minhas Builds & Stats**: calcula atributos reais equipados (HP, ATK, DEF, Taxa/Dano Crít, ER%, EM), analisa metas (ER%, proporção 1:2 de Crítico com ciência de bônus de 4pc, EM), permite visualização/edição manual de artefatos em modal e **exportação de Build Card em PNG**.
-  - Aba **Mochila de Artefatos**: audita toda a mochila de artefatos (inclusive `+0`), destaca peças com alto potencial, candidatos a upgrade e peças descartáveis para Strongbox.
+  - Aba **Minhas Builds & Stats**: calcula atributos reais equipados (HP, ATK, DEF, Taxa/Dano Crít, ER%, EM) com passivas incondicionais e de conversão de armas (R1–R5) + detalhamento *Base + Bônus* estilo Enka, analisa metas (ER%, proporção 1:2 de Crítico ciente de bônus de 4pc, EM) e permite edição visual com seletores de armas/artefatos (`WeaponPickerModal`, `ArtifactPickerModal`).
+  - **Build Card Studio HD & Team Card Studio HD**: geração de cards em PNG de alta definição (estilo Enka/Akasha) para personagens individuais e pôsteres completos de times de 4 personagens (iluminação cinemática, medalhões de talentos, faixa de 5 artefatos, upload de arte customizada com zoom/pan, temas e cópia direta para a área de transferência).
+  - Aba **Mochila de Artefatos**: audita toda a mochila (inclusive `+0`), destacando peças de alto potencial, candidatas a upgrade e peças descartáveis para Strongbox.
 - **Consultor da Conta (`/pull-advisor` ou `/consultor`) — 4 Abas:**
   1. **Quem Pegar:** recomendações personalizadas por cobertura elemental/papéis + Simulador de Banner.
-  2. **Quem Upar:** ranking de ROI de investimento (nível, talentos, qualidade de time).
-  3. **Artefatos & Domínios:** recomenda o domínio mais eficiente para a sua conta (cruzando sets desejados e auditoria dos artefatos GOOD).
-  4. **Abismo & Stygian:** compositor automático sem conflito de personagens para **2 times (Abismo Espiral)** ou **3 times (Stygian Onslaught)**.
-- **Planejador Offline, Inventário & Backup em Nuvem (`/planner`, `/inventory`):**
-  - Cálculo 100% local de XP, Mora, Resina, Ley Lines, Alquimia 3:1, Solvente dos Sonhos e estimativa de kills no Bestiário.
-  - Widget **"O que farmar hoje"** baseado no calendário semanal de domínios.
+  2. **Quem Upar:** ranking de ROI de investimento com destaque de foco, alcance imediato e **Simulador de Investimento integrado à mochila** (`InvestmentSimulatorModal`).
+  3. **Artefatos & Domínios:** recomenda o domínio mais eficiente para a conta cruzando sets desejados e auditoria dos artefatos GOOD.
+  4. **Abismo & Stygian:** compositor automático livre de conflito para **2 times (Abismo Espiral)** ou **3 times (Stygian Onslaught)**.
+- **Planejador Offline, Modo Foco, Inventário & Backup em Nuvem (`/planner`, `/inventory`):**
+  - Cálculo 100% local (via `planner-data.json` com 512 materiais e 163 famílias de alquimia) de XP (suporte aos **3 livros de XP**: 20k, 5k e 1k; e aos **3 minérios de arma** com soma automática), Mora, Resina (tooltips com runs de **20, 40 e 60 — Resina Condensada 3×**), Ley Lines, Alquimia 3:1, Solvente dos Sonhos e estimativa de kills no Bestiário.
+  - **Modo Foco de Farm multi-personagem**, filtro de materiais faltantes, estoque editável de Mora/XP, edição direta de itens no modal do personagem e fases de ascensão completas (incluindo 80/90).
+  - Widget **"O que farmar hoje"** com calendário semanal completo (incluindo aba *Todos* e visualização de domínios de outros dias).
   - **Backup Local (`.json`) e Sincronização com Google Drive** direto na barra superior.
 - **Scanner Nativo para Linux ([`linux-scanner/`](linux-scanner/README.md)):**
   - Alternativa nativa Linux ao `rogerioth/Inventory_Kamera`, com suporte a **X11**, **GNOME/KDE Wayland (PipeWire + `xdg-desktop-portal` sem flash)** e **wlroots**, OCR EN/PT-BR e exportação em **GOOD v2** (incluindo *Elixir Santificador* e substatus `(A ser ativado)` da 6.0+).
 
 ---
 
+## Resultados & Métricas do Projeto (Extensão)
+
+| Indicador | Valor |
+|---|---|
+| **Acessos na 1ª semana de testes públicos** | **3.200 acessos** |
+| **Contas analisadas no Censo Comunitário (Paimon.plus)** | **40.000 contas** (126 personagens) |
+| **Base catalogada** | 129 personagens · 276 armas · 512 materiais · 163 famílias de alquimia · 317 monstros |
+| **Fontes de dados integradas** | 12 fontes de tierlist · 5 fontes de guias · Project Amber (Yatta) · Enka.Network · Paimon.plus |
+| **Cobertura de testes automatizados** | **176 testes** (111 Backend Pytest · 57 Frontend Vitest · 8 Scanner Linux Pytest) |
+
+---
+
 ## Stack
 
-- **Backend:** FastAPI + SQLAlchemy + Alembic + PostgreSQL 16 + Pytest
-- **Frontend:** React 18 + TypeScript + Vite + Vitest + `@floating-ui/react` + `lucide-react`
-- **Scanner Linux:** Python 3.10+ + Tesseract OCR + PipeWire / `xdg-desktop-portal` / GStreamer + `mss` / `xdotool` / `ydotool`
+- **Backend:** FastAPI + SQLAlchemy + Alembic + PostgreSQL 16 + Pytest (19 suítes, 111 testes)
+- **Ciência de Dados & Analytics:** `pandas`, `numpy`, `scipy` (Spearman), `scikit-learn` (K-Means, PCA), `rich` (CLI) + engine estatística client-side em TypeScript
+- **Frontend:** React 18 + TypeScript + Vite + Vitest (15 suítes, 57 testes) + `@floating-ui/react` + `lucide-react` + `html-to-image` / Canvas HD
+- **Scanner Linux:** Python 3.10+ + Tesseract OCR + PipeWire / `xdg-desktop-portal` / GStreamer + `mss` / `xdotool` / `ydotool` (8 testes)
 - **Infra:** Docker + Docker Compose (Frontend `:8080`, Backend `:8000`, Postgres `:5432`)
 
 ---
@@ -53,7 +75,7 @@ Para instalar e usar o **Scanner Nativo de Inventário no Linux**, consulte o gu
 
 ## Fonte de dados
 
-Os dados de personagens, armas, artefatos, monstros e materiais são importados do [Project Amber](https://gi.yatta.moe) — base comunitária aberta de Genshin Impact — além da integração opcional com a API pública [Enka.Network](https://enka.network) para consulta de vitrine por UID.
+Os dados de personagens, armas, artefatos, monstros e materiais são importados do [Project Amber](https://gi.yatta.moe) — base comunitária aberta de Genshin Impact — além da integração opcional com a API pública [Enka.Network](https://enka.network) para consulta de vitrine por UID e snapshot local do [Paimon.plus](https://paimon.plus) (40.000 contas) para o censo estatístico e Laboratório de Ciência de Dados.
 - API: `https://gi.yatta.moe/api/v2/{lang}/avatar`
 - Importer: `backend/app/seed/import_from_ambr.py`
 - O `vh` (version hash) muda a cada patch. Se o endpoint retornar 404, atualize `VH` no importer.
@@ -183,6 +205,25 @@ docker compose exec -e DEEPL_API_KEY="SUA_CHAVE:fx" backend python -m app.script
 ```
 
 *(O script salva checkpoint a cada lote e é incremental: ao importar novos guias em patches futuros, basta rodar de novo que ele traduz só as notas novas.)*
+
+---
+
+### 3.3. Censo Comunitário (Paimon.plus) & Análise de Ciência de Dados (CLI)
+
+O painel `/community-stats` lê um snapshot local em `backend/data/sources/paimon_plus/statistics.json` (40.000 contas, somente leitura via API). Para atualizar o snapshot no servidor ou executar a análise exploratória de Ciência de Dados no terminal (K-Means, PCA 2D, Entropia de Shannon, Correlação de Spearman e exportação CSV):
+
+```bash
+# Atualizar snapshot local do Paimon.plus
+docker compose exec backend python -m app.scripts.sync_paimon_stats
+
+# Instalar dependências analíticas opcionais (pandas, numpy, scipy, scikit-learn, rich)
+pip install -r backend/requirements-analytics.txt
+
+# Executar análise de padrões de builds no terminal
+python3 backend/app/scripts/analyze_community_patterns.py
+python3 backend/app/scripts/analyze_community_patterns.py --character furina
+python3 backend/app/scripts/analyze_community_patterns.py --clusters 6 --export-csv community_patterns.csv
+```
 
 ---
 

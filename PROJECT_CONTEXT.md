@@ -1,15 +1,15 @@
 # PROJECT_CONTEXT.md
 
 > Arquivo vivo de contexto do projeto. **Sempre atualizar** ao final de cada sessão.
-> Última atualização: **2026-11-22** — Consultor da Conta (4 abas), Builds/Stats/Mochila, Backup Google Drive, Enka UID, GOOD v2 completo e Scanner Nativo Linux (PipeWire Wayland + OCR)
+> Última atualização: **2026-12-11** — Comunidade 40k & Laboratório de Ciência de Dados (K-Means/PCA/Spearman/Entropia + Radar Akasha), Build/Team Card Studio HD, Modo Foco & Simulador de Investimento com Mochila, Enciclopédia de Reações e **3.200 acessos na 1ª semana de testes públicos**
 
 ---
 
 ## 1. Visão geral
 
 **Nome:** Genshin Smart Team Builder & Resource Calculator
-**Objetivo:** Plataforma web bilíngue (PT-BR/EN) para montagem e recomendação de times (incluindo Abismo 2 times e Stygian 3 times sem conflito), **Consultor da Conta**, cálculo de stats/builds e auditoria de artefatos, planejador offline de recursos com backup em nuvem (Google Drive) e scanner nativo de inventário para Linux. Viés acadêmico (UNINASSAU — Ciência de Dados + Eng. de Software + Projeto de Extensão).
-**Estágio:** Aplicação completa em dev local (Docker Compose + CLI Linux), com suítes de testes automatizados (backend Pytest, frontend Vitest 40 testes, linux-scanner Pytest 8 testes).
+**Objetivo:** Plataforma web bilíngue (PT-BR/EN) para montagem e recomendação de times (incluindo Abismo 2 times e Stygian 3 times sem conflito), **Censo Comunitário & Laboratório de Ciência de Dados (40.000 contas)**, **Consultor da Conta** com Simulador de Investimento, cálculo de stats/builds (com passivas R1–R5), auditoria de artefatos, **Estúdio de Cards HD** (personagens e times), planejador offline de recursos com Modo Foco e backup em nuvem (Google Drive), além de scanner nativo de inventário para Linux. Viés acadêmico: **UNINASSAU — Ciência de Dados + Engenharia de Software + Projeto de Extensão**.
+**Estágio & Validação:** Aplicação completa validada em testes públicos (**3.200 acessos na primeira semana de teste**), com suítes automatizadas somando **176 testes** (111 Backend Pytest, 57 Frontend Vitest, 8 Scanner Linux Pytest).
 
 ---
 
@@ -19,12 +19,13 @@
 |---|---|---|
 | Backend | FastAPI + SQLAlchemy + Alembic | Python 3.11+ / 3.14 |
 | Banco | PostgreSQL | 16-alpine |
+| Ciência de Dados (CLI + Web) | `pandas`, `numpy`, `scipy`, `scikit-learn`, `rich` + engine TS client-side (K-Means, PCA 2D, Spearman, Entropia de Shannon) | `requirements-analytics.txt` |
 | Frontend | React 18 + TypeScript + Vite + Vitest | Node 20+ / 24 |
 | Scanner Linux | Python + Tesseract OCR + PipeWire (`xdg-desktop-portal`/GStreamer) + `mss`/`xdotool`/`ydotool` | `genshin-kamera-linux 0.1.0` |
 | Container | Docker Compose | — |
 | Estilo | CSS puro (`styles.css` único) | — |
 | Tooltips | `@floating-ui/react` (`FloatingPortal`) | — |
-| Ícones | `lucide-react` (SVGs, sem emojis) + ícones locais `.webp` | — |
+| Ícones & Cards HD | `lucide-react` (SVGs, sem emojis) + ícones locais `.webp` + `html-to-image` / Canvas HD | — |
 
 Portas (dev): Frontend `8080`, Backend `8000`, Postgres `5432`.
 
@@ -49,32 +50,40 @@ Conexão psql (user é `genshin`, NÃO `postgres`):
     genshin-smart-team-builder/
     ├── backend/
     │   ├── alembic/versions/       → migrations versionadas
-    │   ├── tests/                  → 17 suítes Pytest
+    │   ├── requirements-analytics.txt → pandas, numpy, scipy, scikit-learn, rich
+    │   ├── tests/                  → 19 suítes Pytest (111 testes)
     │   └── app/
     │       ├── api/                → characters, teams, weapons, artifacts, reactions,
     │       │                          templates, talents, ascension, meta, tierlist,
-    │       │                          presets, recommendations, enka
+    │       │                          presets, recommendations, enka, community_stats
     │       ├── models/             → modelos + tabelas `*_translations` + `text_translations`
     │       ├── schemas/            → Pydantic schemas
     │       ├── scripts/            → parse_guides, import_guides, import_tierlists,
     │       │                          sync_weapon_sources, translate_guides,
-    │       │                          export_planner_data, enrich_substitutes
+    │       │                          export_planner_data, export_bestiary_data,
+    │       │                          enrich_substitutes, reclassify_team_archetypes,
+    │       │                          sync_paimon_stats, analyze_community_patterns
     │       ├── seed/               → import_from_ambr (EN/PT/ES)
-    │       └── services/           → synergy, team_tier, i18n, guide_i18n, presets,
-    │                                  substitutes, pull_advisor, upgrade_advisor,
-    │                                  artifact_advisor, endgame_composer, enka
+    │       └── services/           → synergy, team_tier, archetype_classifier, i18n,
+    │                                  guide_i18n, presets, substitutes, pull_advisor,
+    │                                  upgrade_advisor, artifact_advisor,
+    │                                  endgame_composer, enka, community_stats
     ├── frontend/src/
     │   ├── api/                    → client.ts
-    │   ├── components/             → 38 componentes (modais, tooltips, cards, backup, UID, builds)
+    │   ├── components/             → 44 componentes (modais, pickers visuais, tooltips,
+    │   │                              Build/Team Card Studio HD, Data Science Lab,
+    │   │                              InvestmentSimulatorModal, backup, UID, builds)
     │   ├── context/                → LanguageContext
-    │   ├── pages/                  → 18 páginas (ver §5)
+    │   ├── pages/                  → 19 páginas (ver §5)
     │   ├── types/                  → good, planner, tierlist, etc.
     │   ├── utils/                  → stats, char-stats-calc, artifact-bag-auditor,
-    │   │                              build-card-png, domain-schedule, account-backup,
-    │   │                              google-drive-sync, good-parser, inventory-mapper,
-    │   │                              planner-compute, planner-recompute, planner-storage,
-    │   │                              kills-compute, resin, xp-costs, roster, slug-resolver,
-    │   │                              weaponSources + `__tests__/` (12 arquivos, 40 testes)
+    │   │                              build-card-png, team-card-png, community-analytics,
+    │   │                              investment-simulator, archetypes, domain-schedule,
+    │   │                              account-backup, google-drive-sync, good-parser,
+    │   │                              inventory-mapper, planner-compute, planner-recompute,
+    │   │                              planner-storage, kills-compute, resin, xp-costs,
+    │   │                              roster, slug-resolver, weaponSources
+    │   │                              + `__tests__/` (15 arquivos, 57 testes)
     │   └── styles.css
     ├── linux-scanner/              → `genshin-kamera-linux` (scanner nativo Linux GOOD v2)
     │   ├── genshin_kamera/         → cli, scanners, geometry, ocr, parsers, catalog,
@@ -96,26 +105,32 @@ Conexão psql (user é `genshin`, NÃO `postgres`):
 | Rota | Componente | Status |
 |---|---|---|
 | `/` | `CharactersPage` | OK |
-| `/characters/:slug` | `CharacterDetailPage` (c/ `EquippedBuildPanel`, `CharacterArtifactsModal`, `AscensionSection`, `TalentSection`) | OK |
-| `/roster` | `RosterPage` (3 abas: Roster, Minhas Builds & Stats, Mochila de Artefatos + Enka UID + GOOD v2) | OK |
-| `/pull-advisor` · `/consultor` | `PullAdvisorPage` — **Consultor da Conta** (4 abas: Quem Pegar, Quem Upar, Artefatos & Domínios, Abismo & Stygian) | OK |
+| `/characters/:slug` | `CharacterDetailPage` (c/ `EquippedBuildPanel`, `CharacterArtifactsModal`, `CharacterCommunityStatsPanel` c/ Radar SVG, `AscensionSection`, `TalentSection`, seção de times colapsável c/ busca e paginação) | OK |
+| `/roster` | `RosterPage` (3 abas: Roster, Minhas Builds & Stats c/ passivas R1–R5 e `BuildCardStudioModal`, Mochila de Artefatos + Enka UID + GOOD v2) | OK |
+| `/pull-advisor` · `/consultor` | `PullAdvisorPage` — **Consultor da Conta** (4 abas: Quem Pegar, Quem Upar c/ destaque de foco + alcance imediato + `InvestmentSimulatorModal`, Artefatos & Domínios, Abismo & Stygian) | OK |
 | `/weapons` · `/weapons/:slug` | `WeaponsPage` (c/ tags de obtenção) · `WeaponDetailPage` | OK |
-| `/artifacts` · `/artifacts/:slug` | `ArtifactsPage` · `ArtifactDetailPage` | OK |
-| `/teams` · `/teams/new` · `/teams/:id` | `TeamsPage` · `TeamBuilderPage` · `TeamDetailPage` (c/ `KQMExportCard`) | OK |
-| `/planner` · `/planner/characters` | `PlannerPage` (c/ `TodayFarmWidget`, workflow zero-JSON, GOOD v2 + Seelie) · `PlannerCharactersPage` | OK |
+| `/artifacts` · `/artifacts/:slug` | `ArtifactsPage` (ícones específicos por peça) · `ArtifactDetailPage` | OK |
+| `/teams` · `/teams/new` · `/teams/:id` | `TeamsPage` (classificador por reação) · `TeamBuilderPage` · `TeamDetailPage` (c/ `TeamCardStudioModal` HD e `KQMExportCard`) | OK |
+| `/planner` · `/planner/characters` | `PlannerPage` (Modo Foco multi-personagem, 3 livros XP, 3 minérios de arma, runs 20/40/60, estoque editável, `TodayFarmWidget` c/ aba Todos, zero-JSON, GOOD v2 + Seelie) · `PlannerCharactersPage` | OK |
 | `/inventory` | `InventoryAuditPage` (redesign full-width, editor inline, materiais GOOD v2 + Seelie) | OK |
-| `/bestiary` | `BestiaryPage` (c/ taxas de drop e `BestiaryMonsterModal`) | OK |
+| `/bestiary` | `BestiaryPage` (317 monstros c/ taxas de drop e `BestiaryMonsterModal`) | OK |
 | `/tierlist` | `TierlistPage` (12 fontes: Geral, Abismo 30d, Stygian 30d) | OK |
-| `/reactions` | `ReactionsPage` | OK |
+| `/community-stats` | `CommunityStatsPage` (Censo Paimon.plus 40k contas + `CommunityDataScienceLab` com K-Means, PCA 2D, Entropia, Spearman e Benchmark da Conta) | OK |
+| `/reactions` | `ReactionsPage` (Enciclopédia detalhada de reações elementais com emblemas SVG em `ReactionIcons`) | OK |
 | Nav global | `BackupSyncModal` (Export/Import `.json` + Sync Google Drive) · `LanguageSwitcher` | OK |
 
-### Principais Componentes Novos (Nov/2026)
+### Principais Componentes Novos (Nov–Dez/2026)
 
+- `CommunityDataScienceLab` + `CharacterCommunityStatsPanel` (Laboratório de Ciência de Dados K-Means/PCA 2D/Entropia/Spearman/Benchmark + Radar SVG estilo Akasha)
+- `BuildCardStudioModal` + `TeamCardStudioModal` (Estúdio HD Enka/Akasha para personagens e pôsteres de times de 4 membros com arte customizada, zoom/pan, temas e cópia para área de transferência)
+- `InvestmentSimulatorModal` (Simulador de investimento no Consultor da Conta cruzado com a mochila de artefatos/materiais)
+- `ArtifactPickerModal` + `WeaponPickerModal` (seletores visuais substituindo `<select>` simples no editor de builds)
+- `ReactionIcons` (emblemas SVG para reações elementais)
 - `BackupSyncModal` (backup local `.json` + Google Drive OAuth auto-sync)
 - `UidImportModal` (importação de personagem/arma/artefatos via Enka.Network UID)
-- `TodayFarmWidget` (agenda de domínios "O que farmar hoje" no Planejador)
-- `EquippedBuildPanel` + `CharacterArtifactsModal` (visualizador e editor manual de artefatos/armas/nível + metas de status + exportação PNG)
-- `KQMExportCard` (card de build do time) · `TeamSlotSubstitutesModal` · `BuildSubstitutesEditor` · `BuildReferencesEditor`
+- `TodayFarmWidget` (agenda de domínios "O que farmar hoje" + outros dias + aba *Todos* no Planejador)
+- `EquippedBuildPanel` + `CharacterArtifactsModal` (visualizador e editor manual de artefatos/armas/nível + metas de status + passivas R1–R5)
+- `KQMExportCard` · `TeamSlotSubstitutesModal` · `BuildSubstitutesEditor` · `BuildReferencesEditor`
 
 ---
 
@@ -130,6 +145,7 @@ Conexão psql (user é `genshin`, NÃO `postgres`):
 - **Talents / Ascension / Meta:** `GET /talents/{slug}/talents` · `GET /ascension/{slug}/ascension` · `GET /meta/enums`
 - **Tierlist:** `GET /tierlist` · `GET /tierlist/character/{slug}` · `GET /tierlist/sites` · `POST /tierlist/import`
 - **Recommendations (Consultor da Conta):** `POST /recommendations/pulls` · `POST /recommendations/upgrades` · `POST /recommendations/artifacts` · `POST /recommendations/endgame-teams`
+- **Community Stats (Paimon.plus 40k — somente leitura):** `GET /community-stats` · `GET /community-stats/character/{slug}`
 - **Enka.Network Proxy:** `GET /enka/{uid}` (cacheado, retorna personagens, armas e artefatos da vitrine)
 
 ### Migrations (ordem)
@@ -936,4 +952,72 @@ Documentado:
 - Backend: 17 arquivos de teste em `backend/tests/`
 - Frontend: 12 arquivos / **40 testes** passando (`npm test -- --run`) + `tsc && vite build` limpo
 - Linux Scanner: **8 testes** passando (`linux-scanner/tests/test_parsers.py`)
+
+---
+
+## 44. Sessões 2026-11-22 a 2026-11-25 — Estúdio de Cards HD, Censo 40k & Laboratório de Ciência de Dados, Enciclopédia de Reações, Modo Foco & Simulador de Investimento
+
+### 1. Build Card Studio HD & Team Card Studio HD (`29f12b7`, `ea3c174`, `bf0f06b`, `2824bda`, `5d0b7fb`, `c48be2d`, `7147b1c`)
+- **Build Card Studio HD (`BuildCardStudioModal.tsx`, `build-card-png.ts`)**: estúdio estilo Enka/Akasha para exportação em PNG de alta resolução com upload de imagem customizada do personagem, controles de pan/zoom, temas visuais, cópia direta para a área de transferência, ordem fixa de 5 slots de artefatos e alinhamento de constelações.
+- **Passivas de Armas & Breakdown Enka (`bf0f06b`)**: motor de cálculo (`char-stats-calc.ts`) passa a aplicar passivas incondicionais e de conversão de armas (R1–R5) e exibir decomposição *Base + Bônus* estilo Enka.
+- **Team Card Studio HD (`TeamCardStudioModal.tsx`, `team-card-png.ts`)**: geração de pôsteres HD para times completos de 4 personagens (modos *Conta/Enka* e *Guia*), com iluminação cinemática, filigrana, medalhões de talentos, faixa de 5 peças de artefatos com ícones específicos por slot (`7147b1c`) e upload/zoom/pan individual por personagem.
+- **Seletores visuais (`c48be2d`)**: substituição de listas `<select>` simples por `ArtifactPickerModal` e `WeaponPickerModal` no `CharacterArtifactsModal`.
+
+### 2. Censo Comunitário (Paimon.plus — 40.000 contas) & Laboratório de Ciência de Dados (`5baad6a`, `e112692`, `92a22d6`, `76b9cd8`, `af35e68`, `dd5b0aa`)
+- **Snapshot local de 40.000 contas (`backend/data/sources/paimon_plus/statistics.json`, 126 personagens)**: API somente leitura (`GET /community-stats` e `GET /community-stats/character/{slug}`) travada ao snapshot local para segurança e previsibilidade, atualizável exclusivamente via CLI (`sync_paimon_stats.py`).
+- **Radar SVG estilo Akasha (`CharacterCommunityStatsPanel.tsx`, `76b9cd8`)**: gráfico radar comparando os atributos reais da build equipada do jogador contra a mediana das 40.000 contas da comunidade.
+- **Script CLI de Ciência de Dados (`backend/app/scripts/analyze_community_patterns.py`, `af35e68`)**: análise exploratória e multivariada em Python (`pandas`, `numpy`, `scipy`, `scikit-learn`, `rich`) com padronização (`StandardScaler`), clusterização **K-Means**, redução dimensional **PCA 2D**, **Entropia de Shannon**, **Correlação de Spearman** e exportação para CSV.
+- **Laboratório Interativo no Navegador (`CommunityDataScienceLab.tsx`, `community-analytics.ts`, `dd5b0aa`)**: página `/community-stats` equipada com gráficos de dispersão interativos (PCA 1 × PCA 2, Crit Value × ER, Crit Value × EM, Popularidade × C6), clusters K-Means de arquétipos de build, ranking de Entropia de Shannon, matriz de Spearman e **Benchmark automático da conta do usuário** contra a mediana comunitária.
+
+### 3. Enciclopédia de Reações & Classificador de Arquétipos (`4ce84c1`, `cf79101`)
+- **Reações Elementais (`ReactionsPage.tsx`, `ReactionIcons.tsx`)**: enciclopédia detalhada com emblemas SVG exclusivos por reação.
+- **Classificador de Arquétipos (`backend/app/services/archetype_classifier.py`, `reclassify_team_archetypes.py`)**: classificação automática de times baseada em reações elementais reais (com suíte de testes dedicada `test_archetype_classifier.py`).
+- **Página de Personagem (`4ce84c1`, `cf79101`)**: seção de times relacionados colapsável com resumo de arquétipos, busca e paginação; build recomendada priorizada antes do painel comunitário.
+
+### 4. Planejador Avançado (Modo Foco, 3 Livros XP, 3 Minérios, Condensada 3×) & Simulador de Investimento (`f51b004`..`20adc4a`)
+- **Modo Foco de Farm multi-personagem (`f51b004`, `1cdf811`, `bddc9e5`)**: seleção rápida de múltiplos personagens em foco, filtro de materiais faltantes, estoque editável de Mora/XP, edição de itens diretamente no modal do personagem e cálculo dedicado de Linhas Ley no foco.
+- **Suporte completo a todos os itens de XP e Resina (`d419f7e`, `57a62ad`, `630894c`, `c668fb9`, `fd09a6b`, `7782596`)**:
+  - Os **3 livros de XP de personagem** (Roxo 20k, Azul 5k, Verde 1k) com conversão automática.
+  - Os **3 minérios de XP de arma** com soma automática + armas 3★ no seletor e custos completos de upgrade da arma no modal.
+  - Tooltips calibrados para **runs de 20, 40 e 60 de Resina (Resina Condensada 3×)**.
+  - Widget diário (`TodayFarmWidget`) exibindo domínios de outros dias e aba *Todos*.
+  - Correção de fases de ascensão com suporte a `80/90` e redução de níveis.
+- **Consultor da Conta + Simulador de Investimento (`InvestmentSimulatorModal.tsx`, `investment-simulator.ts`, `20adc4a`)**: destaca personagens em foco, indica o alcance imediato com os recursos já presentes na mochila e permite simular cenários de investimento antes de gastar resina/materiais.
+
+### Estado de Testes (2026-12-11)
+- **Backend:** 19 suítes / **111 testes** em `backend/tests/`
+- **Frontend:** 15 suítes / **57 testes** em `frontend/src/utils/__tests__/`
+- **Linux Scanner:** 1 suíte / **8 testes** em `linux-scanner/tests/test_parsers.py`
+- **Total:** **176 testes automatizados**
+
+---
+
+## 45. Síntese para Relatório de Extensão (UNINASSAU — Ciência de Dados)
+
+> Seção estruturada para subsidiar a redação do **Relatório de Projeto de Extensão** (atualizada em **2026-12-11**).
+
+### 1. Identificação e Propósito Extensionista
+- **Projeto:** *Genshin Smart Team Builder & Resource Calculator* (+ scanner nativo *Genshin Kamera Linux*).
+- **Vínculo Acadêmico:** Projeto Extensionista — **UNINASSAU / Curso de Ciência de Dados**.
+- **Público-Alvo e Demanda Comunitária:** Jogadores de *Genshin Impact* de língua portuguesa (e comunidade internacional, via suporte bilíngue PT-BR/EN), com foco em democratizar ferramentas avançadas de planejamento estratégico, análise estatística de builds e auditoria de inventário — tradicionalmente dispersas em dezenas de sites em inglês ou restritas ao Windows.
+
+### 2. Impacto Real e Validação com a Comunidade
+- **Alcance imediato:** **3.200 acessos na primeira semana de testes públicos**, validando a aderência da plataforma às necessidades reais da comunidade de jogadores.
+- **Inclusão tecnológica (Linux):** desenvolvimento e disponibilização open-source do `genshin-kamera-linux`, primeiro scanner nativo de inventário compatível com GNOME/KDE Wayland (PipeWire sem flash), X11 e wlroots, preenchendo uma lacuna histórica para jogadores em sistemas operacionais livres.
+- **Acessibilidade linguística e de uso:** tradução completa para PT-BR (incluindo cache de tradução para notas de guias em inglês), modo 100% offline para o Planejador, fluxo zero-JSON para iniciantes e backup em nuvem (Google Drive).
+
+### 3. Aplicação Prática de Ciência de Dados e Engenharia de Software
+- **Engenharia de Dados / ETL Multi-Fonte:** integração e padronização de dados de **5 fontes de guias** (KQM, Game8, Genshin.gg, GameWith, Helper Sheet — 119+ personagens), **12 fontes de tierlists** (Consenso Geral, Abismo Espiral e Stygian Onslaught), API aberta **Project Amber (Yatta)** (129 personagens, 276 armas, 512 materiais, 163 famílias de alquimia, 317 monstros), proxy **Enka.Network** (importação por UID) e snapshot estatístico do **Paimon.plus**.
+- **Análise Estatística e Aprendizado Não Supervisionado (40.000 contas):**
+  - Pipeline analítico tanto em Python (`pandas`, `numpy`, `scipy`, `scikit-learn`) quanto interativo na web (`/community-stats`).
+  - **Clusterização K-Means** para descoberta automática de arquétipos de builds a partir de 8 dimensões de atributos.
+  - **PCA 2D (Análise de Componentes Principais)** para projeção visual e interpretação de padrões da comunidade.
+  - **Entropia de Shannon** para mensurar diversidade/rigidez de escolhas de armas e artefatos por personagem.
+  - **Correlação de Spearman** entre métricas de build (Crit Value, Recarga de Energia, Proficiência Elemental, popularidade e constelações).
+  - **Benchmark personalizado & Radar SVG (estilo Akasha)** comparando os atributos reais da conta do usuário contra a mediana das 40.000 contas.
+- **Sistemas de Recomendação & Otimização:**
+  - *Consultor da Conta* com 4 módulos: recomendação de aquisições (*Quem Pegar*), ranking de ROI (*Quem Upar* + *Simulador de Investimento com Mochila*), eficiência de resina por domínio (*Artefatos & Domínios*) e composição combinatória sem conflito para 2 ou 3 times de endgame (*Abismo & Stygian*).
+  - *Auditoria de Artefatos* e *Cálculo Preditivo de Farm* (alquimia em cadeia 3:1, taxas de drop do bestiário por World Level, runs de 20/40/60 de resina).
+- **Qualidade de Software:** arquitetura containerizada (Docker Compose: FastAPI + PostgreSQL 16 + React 18/TypeScript), migrations versionadas (Alembic) e **176 testes automatizados** cobrindo backend, frontend e scanner Linux.
+
 
